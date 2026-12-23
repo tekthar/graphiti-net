@@ -61,9 +61,10 @@ pip install graphiti-core || true
 docker pull neo4j:5.26 || true
 ```
 
-**Services start per session:** the cache keeps files, not running processes. Add a SessionStart hook in the repo's
-`.claude/settings.json` that starts PostgreSQL (`service postgresql start`), and exits early unless
-`CLAUDE_CODE_REMOTE` is `true`. Neo4j is only needed to re-record upstream's answers for parity (see
+**Services start per session:** the cache keeps files, not running processes. Run `scripts/dev-services.sh` at the
+start of a session: it starts PostgreSQL 16 with pgvector and SQL Server 2025 (in Docker, starting `dockerd` if
+needed) with the credentials the tests use by default, installing pgvector if it is missing. It is idempotent, so run
+it again after a restart. Neo4j is only needed to re-record upstream's answers for parity (see
 [parity/README.md](../parity/README.md)), so start it by hand then.
 
 **Where to keep keys:** everyone who uses the environment can read its environment variables, so keep the environment
